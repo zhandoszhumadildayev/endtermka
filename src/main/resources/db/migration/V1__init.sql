@@ -1,0 +1,38 @@
+CREATE TABLE t_user (
+id BIGSERIAL PRIMARY KEY,
+username VARCHAR(255),
+email VARCHAR(255) UNIQUE NOT NULL,
+password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE t_role (
+id BIGSERIAL PRIMARY KEY,
+name VARCHAR(255) UNIQUE NOT NULL
+);
+
+CREATE TABLE t_user_roles (
+user_id BIGINT NOT NULL,
+roles_id BIGINT NOT NULL,
+PRIMARY KEY (user_id, roles_id),
+FOREIGN KEY (user_id) REFERENCES t_user (id),
+FOREIGN KEY (roles_id) REFERENCES t_role (id)
+);
+CREATE TABLE t_dungeon (
+id BIGSERIAL PRIMARY KEY,
+name VARCHAR(255) NOT NULL,
+difficulty VARCHAR(255)
+);
+
+CREATE TABLE t_hero (
+id BIGSERIAL PRIMARY KEY,
+name VARCHAR(255) NOT NULL,
+level INT,
+dungeon_id BIGINT REFERENCES t_dungeon(id) ON DELETE CASCADE
+);
+
+CREATE TABLE t_monster (
+id BIGSERIAL PRIMARY KEY,
+name VARCHAR(255) NOT NULL,
+power INT,
+dungeon_id BIGINT REFERENCES t_dungeon(id) ON DELETE CASCADE
+);
